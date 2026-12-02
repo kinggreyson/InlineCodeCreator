@@ -40,11 +40,14 @@ code {
 }
 
 .code-cell textarea {
+  field-sizing: content;
   font-family: Consolas, monospace;
   font-size: 18px;
   padding: 12px;
-  min-height: 240px;
-  resize: verical;
+  min-height: 4.5em;
+  max-height: 60vh;
+  overflow-y: auto;
+  resize: none;
 }
 
 .code-cell button {
