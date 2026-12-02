@@ -66,3 +66,50 @@ code {
   color: #ff6b6b;
   border-left: 3px solid #ff6b6b;
 }
+
+.code-cell {
+  border: 1px solid rgba(128,128,128,0.4);
+  border-radius: 6px;
+  padding: 8px;
+}
+
+.cell-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.code-cell .cell-toggle {
+  padding: 2px 8px;
+  align-self: center;
+}
+
+.cell-subject {
+  flex: 1;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 4px 8px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: inherit;
+}
+
+.cell-subject:focus {
+  border-color: rgba(128, 128, 128, 0.6);
+}
+
+.cell-meta {
+  opacity: 0.6;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.cell-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cell-body[hidden] {
+  display: none;
+}
