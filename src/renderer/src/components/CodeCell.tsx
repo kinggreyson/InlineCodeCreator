@@ -1,5 +1,12 @@
 import { useState } from 'react'
+import CodeMirror from '@uiw/react-codemirror'
+import { python } from '@codemirror/lang-python'
+import { keymap } from '@codemirror/view'
+import { indentWithTab } from '@codemirror/commands'
+import { indentUnit } from '@codemirror/language'
 import { runPython } from '../pyodide'
+
+const extensions = [python(), indentUnit.of('    '), keymap.of([indentWithTab])]
 
 export default function CodeCell(): React.JSX.Element {
   const [code, setCode] = useState('print("hello world")')
@@ -17,10 +24,14 @@ export default function CodeCell(): React.JSX.Element {
 
   return (
     <div className="code-cell">
-      <textarea
+      <CodeMirror
         value={code}
-        onChange={(e) => setCode(e.target.value)}
-        spellCheck={false}
+        onChange={(value) => setCode(value)}
+        extensions={extensions}
+        theme="dark"
+        minHeight='120px'
+        maxHeight='60vh'
+        basicSetup={{ foldGutter: false}}
       />
       <button onClick={handleRun} disabled={running}>
         {running ? 'Running...' : 'Run'}

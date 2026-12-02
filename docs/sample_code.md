@@ -60,9 +60,17 @@ Expected output ends with:
 ```
 NameError: name 'totl' is not defined
 ```
-
+## 4. Infinite Loop
+```
+while True:
+    print('hello')
+```
+Expected output:
+```
+Stopped: took longer than 10 seconds.
+```
 ## Things that don't work yet
 
-- `while True:` and other loops that never finish will freeze the window (see `docs/known-issues.md`).
+-`while True:` and other loops that never finish will freeze the window (see `docs/known-issues.md`).
 - `input()` is not supported.
 - Packages outside the standard library, such as `numpy`, are not available.

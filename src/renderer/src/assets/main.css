@@ -39,15 +39,13 @@ code {
   text-align: left;
 }
 
-.code-cell textarea {
-  field-sizing: content;
-  font-family: Consolas, monospace;
+.code-cell .cm-editor {
   font-size: 18px;
-  padding: 12px;
-  min-height: 4.5em;
-  max-height: 60vh;
-  overflow-y: auto;
-  resize: none;
+  border-radius: 4px;
+}
+
+.code-cell .cm-scroller {
+  font-family: Consolas, monospace;
 }
 
 .code-cell button {
