@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useId } from 'react'
 import CodeMirror from '@uiw/react-codemirror'
 import { python } from '@codemirror/lang-python'
 import { keymap } from '@codemirror/view'
@@ -10,9 +10,13 @@ const extensions = [python(), indentUnit.of('    '), keymap.of([indentWithTab])]
 
 export default function CodeCell(): React.JSX.Element {
   const [code, setCode] = useState('print("hello world")')
+  const [subject, setSubject] = useState('')
+  const [collapsed, setCollapsed] = useState(false)
   const [output, setOutput] = useState<string | null>(null)
   const [isError, setIsError] = useState(false)
   const [running, setRunning] = useState(false)
+  const bodyId = useId()
+  const lineCount = code.split('\n').length
 
   async function handleRun(): Promise<void> {
     setRunning(true)
@@ -22,23 +26,49 @@ export default function CodeCell(): React.JSX.Element {
     setRunning(false)
   }
 
-  return (
-    <div className="code-cell">
-      <CodeMirror
-        value={code}
-        onChange={(value) => setCode(value)}
-        extensions={extensions}
-        theme="dark"
-        minHeight='120px'
-        maxHeight='60vh'
-        basicSetup={{ foldGutter: false}}
-      />
-      <button onClick={handleRun} disabled={running}>
-        {running ? 'Running...' : 'Run'}
-      </button>
-      {output !== null && (
-        <pre className={isError ? 'output error' : 'output'}>{output || '(no output)'}</pre>
-      )}
+    return (
+    <div className={collapsed ? 'code-cell collapsed' : 'code-cell'}>
+      <div className="cell-header">
+        <button
+          className="cell-toggle"
+          onClick={() => setCollapsed(!collapsed)}
+          aria-expanded={!collapsed}
+          aria-controls={bodyId}
+          aria-label={collapsed ? 'Expand code cell' : 'Collapse code cell'}
+        >
+          {collapsed ? '▸' : '▾'}
+        </button>
+        <input
+          className="cell-subject"
+          value={subject}
+          onChange={(e) => setSubject(e.target.value)}
+          placeholder="Add a subject line…"
+          aria-label="Subject line"
+        />
+        {collapsed && (
+          <span className="cell-meta">
+            {lineCount} {lineCount === 1 ? 'line' : 'lines'}
+          </span>
+        )}
+      </div>
+
+      <div id={bodyId} className="cell-body" hidden={collapsed}>
+        <CodeMirror
+          value={code}
+          onChange={(value) => setCode(value)}
+          extensions={extensions}
+          theme="dark"
+          minHeight="120px"
+          maxHeight="60vh"
+          basicSetup={{ foldGutter: false }}
+        />
+        <button onClick={handleRun} disabled={running}>
+          {running ? 'Running…' : 'Run'}
+        </button>
+        {output !== null && (
+          <pre className={isError ? 'output error' : 'output'}>{output || '(no output)'}</pre>
+        )}
+      </div>
     </div>
   )
 }
