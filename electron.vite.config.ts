@@ -7,6 +7,7 @@ export default defineConfig({
   preload: {},
   renderer: {
     optimizeDeps: { exclude: ['pyodide'] },
+    worker: { format: 'es'},
     resolve: {
       alias: {
         '@renderer': resolve('src/renderer/src')
