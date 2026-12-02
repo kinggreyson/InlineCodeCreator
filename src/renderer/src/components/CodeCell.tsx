@@ -21,7 +21,6 @@ export default function CodeCell(): React.JSX.Element {
         value={code}
         onChange={(e) => setCode(e.target.value)}
         spellCheck={false}
-        rows={8}
       />
       <button onClick={handleRun} disabled={running}>
         {running ? 'Running...' : 'Run'}
