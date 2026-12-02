@@ -48,7 +48,7 @@ Grade: B
 
 ## 3. A typo on purpose
 
-Shows how errors appear. The message should show in red, and the app should keep working.
+Shows how errors appear. The message should show in red, and the app should keep working.  
 
 ```python
 total = 10

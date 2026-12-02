@@ -1,45 +1,65 @@
-import { loadPyodide, type PyodideInterface } from 'pyodide'
-//import { PyDict } from "pyodide/ffi";
-
-let pyodidePromise: Promise<PyodideInterface> | null = null
-
-export function getPyodide(): Promise<PyodideInterface> {
-  if (!pyodidePromise) {
-    pyodidePromise = loadPyodide({
-      indexURL: new URL('./pyodide/', window.location.href).href
-    }).catch((e) => {
-      pyodidePromise = null // Allows a retry after a failed load
-      throw e
-    })
-  }
-  return pyodidePromise
-}
-
 export type RunResult = { output: string; error: boolean }
 
-export async function runPythonNow(code: string): Promise<{ output: string; error: boolean }> {
-  let output = ''
+const TIME_LIMIT_MS = 10_000
+const indexURL = new URL('./pyodide', window.location.href).href
+
+let worker: Worker | null = null
+let ready: Promise<void> | null = null
+let nextId = 0
+
+function startWorker(): Promise<void> {
+  const w = new Worker(new URL('./pyodideWorker.ts', import.meta.url), { type: 'module' })
+  worker = w
+  ready = new Promise<void>((resolve, reject) => {
+    w.onmessage = (e) => {
+      if (e.data.type === 'ready') resolve()
+      else if (e.data.type === 'init-error') reject(new Error(e.data.message))
+    }
+    w.onerror = (e) => reject(new Error(e.message))
+  })
+  w.postMessage({ type: 'init', indexURL })
+  return ready
+}
+
+async function runNow(code: string): Promise<RunResult> {
   try {
-    const pyodide = await getPyodide()
-    pyodide.setStdout({ batched: (text) => (output += text + '\n') })
-    pyodide.setStderr({ batched: (text) => (output += text + '\n') })
-    await pyodide.runPythonAsync(code)
-    return { output, error: false }
+    if (!worker) startWorker()
+    await ready
   } catch (e) {
-    return { output: cleanError(String(e)), error: true }
+    worker?.terminate()
+    worker = null
+    return { output: String(e), error: true}
   }
+
+  const w = worker!
+  const id = nextId++
+
+  return new Promise<RunResult>((resolve) => {
+    const timer = setTimeout(() => {
+      w.terminate()
+      worker=null
+      startWorker().catch(() => {})
+      resolve ({
+        output: `Stopped: took longer than ${TIME_LIMIT_MS / 1000} seconds.`,
+        error: true
+      })
+    }, TIME_LIMIT_MS)
+
+    w.onmessage = (e) => {
+      if (e.data.type === 'result' && e.data.id === id) {
+        clearTimeout(timer)
+        resolve({ output: e.data.output, error: e.data.error })
+      }
+    }
+    w.postMessage({ type: 'run', id, code })
+  })
 }
 
 //Queue the runs so two run click don't share a stdout.
 let queue: Promise<unknown> = Promise.resolve()
 
 export function runPython(code: string): Promise<RunResult> {
-  const result = queue.then(() => runPythonNow(code))
+  const result = queue.then(() => runNow(code))
   queue = result
   return result
-}
-
-function cleanError(message: string): string {
-  const i = message.indexOf('File "<exec>"')
-  return i >= 0 ? 'Traceback (most recent call last):\n ' + message.slice(i) : message
 }
