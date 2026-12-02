@@ -25,8 +25,13 @@
     "prebuild": "npm run copy-pyodide"
   },
   "dependencies": {
+    "@codemirror/commands": "^6.11.2",
+    "@codemirror/lang-python": "^6.2.1",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/view": "^6.44.2",
     "@electron-toolkit/preload": "^3.0.2",
     "@electron-toolkit/utils": "^4.0.0",
+    "@uiw/react-codemirror": "^4.25.14",
     "electron-updater": "^6.8.9",
     "pyodide": "^314.0.8"
   },

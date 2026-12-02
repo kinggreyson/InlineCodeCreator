@@ -109,13 +109,21 @@ Who owns what state: Persistence owns what is saved on disk. The Editor owns the
 - **Evidence:** Spike on the add-on path. Tested creating a minor example in Google Docs, and ran into the limitations described above. Made the decision to strive for higher quality in a custom application.
 - **What would change our mind:** Docs gaining embeddable interactive blocks, or interviews showing students will not leave Google Docs for a separate app.
 
-    ### Decision 
+### Decision 
 - **Decision:** Run Python locally in the app with Pyodide instead of a server-side sandbox
 - **Chosen:** Pyodide (Python compiled to WebAssembly), bundled in the app, so code runs on the student's own machine.
 - **Alternative considered:** Sending code to a server-side sandbox (for example, containers or a hosted code-execution service).
-- **Why the chosen option wins,** given our goals: It removes the riskiest infrastructure piece, safely running arbitrary student code on a server. It also keeps the app free of servers, accounts, and an internet dependency, which fits a one-semester solo MVP.
+- **Why the chosen option wins:** given our goals: It removes the riskiest infrastructure piece, safely running arbitrary student code on a server. It also keeps the app free of servers, accounts, and an internet dependency, which fits a one-semester solo MVP.
 - **Evidence:** Early interview evidence is why we choice Python. Plans to test Pyodide rely on future testing install size and first-launch time, in Milestone 1.
-What would change our mind: Pyodide cannot run representative course code, install size or startup time is unacceptable, or the target courses need another language.
+**What would change our mind:** Pyodide cannot run representative course code, install size or startup time is unacceptable, or the target courses need another language.
+
+### Decision
+- **Decision:** Add CodeMirror extension for code cell formatting.
+- **Chosen** CodeMirror was chosen and bundled inside the app to format the code cell
+- **Alternative Considered** Home-brewed formatting was an option.
+- **Why the chosen opotion wins:** Due to the needs of Python formatting, it was in the best interested to go to an outside source for code formatting. Not only is it more efficient but it is most accurate to Python, and reduces code complexity
+- **Evidence:** The addition added very little to the size of the project and didn't change the speed of running code. It also added very little complexity.
+**What would change our mind:** If we later find that CodeMirror miss-formats anything, we will take that into account and may change course.
 
 ## 7. Risks and open questions
 

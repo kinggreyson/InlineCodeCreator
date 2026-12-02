@@ -27,9 +27,9 @@ See the [project board](../README.md) for live status.
 
 ## Committed (by December 14)
 
-- Run Python locally in the app with Pyodide, with output beneath the cell
-- Code cell as a real, visually distinct editor block that grows as you type
-- Time limit and safe restart for code that never finishes
+- Run Python locally in the app with Pyodide, with output beneath the cell (Done)
+- Code cell as a real, visually distinct editor block that grows as you type (Done)
+- Time limit and safe restart for code that never finishes (Done)
 - Save and reopen a note with prose and code unaltered
 
 ## Stretch (December, if time allows)
