@@ -1,4 +1,4 @@
-export type RunResult = { output: string; error: boolean }
+import type { RunResult } from './pythonRunner'
 
 const TIME_LIMIT_MS = 10_000
 const indexURL = new URL('./pyodide', window.location.href).href

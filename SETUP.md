@@ -30,6 +30,13 @@ npm install
 
 This takes a few minutes the first time. You will see deprecation warnings and a vulnerability count at the end. Those come from build tooling and are expected, so you don't need to run npm audit fix.
 
+## Test the project
+
+```
+npm test
+```
+This may take longer on first one. This will run a series of automated tests to confirm the system is working correctly. When making changes feel free to come back to this suite of tests.
+
 ## Run the app
 
 ```

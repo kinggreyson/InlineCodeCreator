@@ -1,4 +1,5 @@
 import { loadPyodide, type PyodideInterface} from 'pyodide'
+import { runWithPyodide } from './pythonRunner'
 
 let pyodide: PyodideInterface | null = null;
 
@@ -14,16 +15,8 @@ self.onmessage = async (event: MessageEvent) => {
         }
         return
     }
-
     if (msg.type === 'run' && pyodide) {
-        let output = ''
-        pyodide.setStdout({ batched: (text) => (output += text + '\n') })
-        pyodide.setStderr({ batched: (text) => (output += text + '\n') })
-        try {
-            await pyodide.runPythonAsync(msg.code)
-            self.postMessage({ type: 'result', id: msg.id, output, error: false })
-        } catch(e) {
-            self.postMessage({ type: 'result', id: msg.id, output: String(e), error: true})
-        }
+        const result = await runWithPyodide(pyodide, msg.code)
+        self.postMessage({ type: 'result', id: msg.id, ...result })
     }
 }
