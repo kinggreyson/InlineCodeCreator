@@ -16,6 +16,9 @@ build order. It is recommended viewing for any new contributors to understand wh
 
 Link to the full design document: [design.md](https://github.com/kinggreyson/InlineCodeCreator/blob/main/docs/design.md)
 
+## Architecture
+While the Design Document details why decisions were made, the Architecture files gets into the details of how the project runs now. Visit [Architecture](https://github.com/kinggreyson/InlineCodeCreator/blob/main/docs/architecture.md) to learn more about the currently written code and dependencies.
+
 ## Running it locally
 The project will be run in a file via Electron. An Installer is planned further down the line.
 Refer to the Setup section above for more information on running it locally.
