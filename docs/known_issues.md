@@ -8,11 +8,8 @@ These are shortcuts taken on purpose to get a working slice. They are not the in
 
 | What happens | When it bites | Workaround | Planned fix |
 |---|---|---|---|
-| **An infinite loop freezes the whole window.** Python runs on the UI thread. | Running code that never finishes, such as `while True: pass`. | Close the app. | Web Worker plus a time limit and restart (Milestone 2, issue #43). | 
-**Fixed**
 | **Nothing is saved.** Closing the app loses the code. | Any time you close or restart the app. | Copy your code somewhere before closing. | Save and reopen (Milestone 4, issue #44). The save and load IPC channels exist but return "not implemented." |
-| **The code cell is a plain text area,** not an editor block. No auto-grow, collapse, subject line, or formatting. | You write long code or want to fold a cell away. | Drag the bottom edge of the text area to make it taller. | Real editor block (Milestone 2, issue #29). | 
-**Code cell now grows with longer entries, and has the right syntax. Up next is the prose cells for notes**
+| **There is one code cell with no notes.** | You need to write notes with your code | Keep notes elsewhere | Prose cell and formatting, issue #34 |
 
 ## Deliberate cuts
 
