@@ -113,3 +113,23 @@ code {
 .cell-body[hidden] {
   display: none;
 }
+
+.page-shell {
+  max-width: 800px;
+  margin: 0 auto;
+}
+.page-toolbar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.page-editor {
+  min-height: 300px;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  outline: none;
+}
+.page-editor p {
+  margin: 0 0 0.75em;
+}
