@@ -1,4 +1,3 @@
-import CodeCell from './components/CodeCell'
 import PageEditor from './PageEditor'
 
 function App(): React.JSX.Element {
@@ -6,7 +5,7 @@ function App(): React.JSX.Element {
     <><>
       <h1>Inline Code Creator</h1>
       <p>Write Python, click Run, and see the output right beneath it.</p>
-      <CodeCell />
+
     </><PageEditor /></>
   )
 }
