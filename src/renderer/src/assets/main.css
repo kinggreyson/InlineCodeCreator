@@ -133,3 +133,35 @@ code {
 .page-editor p {
   margin: 0 0 0.75em;
 }
+
+.code-cell-block {
+  margin: 0.75em 0;
+  border: 1px solid #bbb;
+  border-radius: 4px;
+}
+.code-cell-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  padding: 4px;
+}
+.page-shell {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  box-sizing: border-box;
+}
+.page-editor {
+  min-height: 70vh;
+  padding: 16px 20px;
+  box-sizing: border-box;
+}
+.code-cell-block {
+  border: none; /* .code-cell already draws its own border */
+  margin: 0.75em 0;
+}
+.code-cell {
+  width: auto;
+  max-width: 100%;
+  margin: 0;
+  box-sizing: border-box;
+}

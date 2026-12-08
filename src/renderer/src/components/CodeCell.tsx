@@ -8,9 +8,19 @@ import { runPython } from '../pyodide'
 
 const extensions = [python(), indentUnit.of('    '), keymap.of([indentWithTab])]
 
-export default function CodeCell(): React.JSX.Element {
-  const [code, setCode] = useState('print("hello world")')
-  const [subject, setSubject] = useState('')
+type CodeCellProps = {
+  code: string
+  subject: string
+  onCodeChange: (code: string) => void
+  onSubjectChange: (subject: string) => void
+}
+
+export default function CodeCell({
+  code,
+  subject,
+  onCodeChange,
+  onSubjectChange
+}: CodeCellProps): React.JSX.Element {
   const [collapsed, setCollapsed] = useState(false)
   const [output, setOutput] = useState<string | null>(null)
   const [isError, setIsError] = useState(false)
@@ -26,7 +36,7 @@ export default function CodeCell(): React.JSX.Element {
     setRunning(false)
   }
 
-    return (
+  return (
     <div className={collapsed ? 'code-cell collapsed' : 'code-cell'}>
       <div className="cell-header">
         <button
@@ -41,7 +51,7 @@ export default function CodeCell(): React.JSX.Element {
         <input
           className="cell-subject"
           value={subject}
-          onChange={(e) => setSubject(e.target.value)}
+          onChange={(e) => onSubjectChange(e.target.value)}
           placeholder="Add a subject line…"
           aria-label="Subject line"
         />
@@ -55,7 +65,7 @@ export default function CodeCell(): React.JSX.Element {
       <div id={bodyId} className="cell-body" hidden={collapsed}>
         <CodeMirror
           value={code}
-          onChange={(value) => setCode(value)}
+          onChange={(value) => onCodeChange(value)}
           extensions={extensions}
           theme="dark"
           minHeight="120px"
