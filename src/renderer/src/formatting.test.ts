@@ -36,4 +36,48 @@ describe('bold formatting', () => {
     editor.commands.setTextSelection(9)
     expect(editor.isActive('bold')).toBe(false)
   })
+
+  describe('italic formatting', () => {
+  it('italicizes the selected text and toggles it off', () => {
+    const editor = makeEditor()
+    editor.commands.setTextSelection({ from: 1, to: 6 })
+    editor.commands.toggleItalic()
+    expect(editor.getHTML()).toBe('<p><em>Hello</em> world</p>')
+    expect(editor.isActive('italic')).toBe(true)
+    editor.commands.toggleItalic()
+    expect(editor.getHTML()).toBe('<p>Hello world</p>')
+    expect(editor.isActive('italic')).toBe(false)
+  })
+})
+
+describe('underline formatting', () => {
+  it('underlines the selected text and toggles it off', () => {
+    const editor = makeEditor()
+    editor.commands.setTextSelection({ from: 1, to: 6 })
+    editor.commands.toggleUnderline()
+    expect(editor.getHTML()).toBe('<p><u>Hello</u> world</p>')
+    expect(editor.isActive('underline')).toBe(true)
+    editor.commands.toggleUnderline()
+    expect(editor.getHTML()).toBe('<p>Hello world</p>')
+    expect(editor.isActive('underline')).toBe(false)
+  })
+})
+
+describe('combined formatting', () => {
+  it('tracks each format independently on the same text', () => {
+    const editor = makeEditor()
+    editor.commands.setTextSelection({ from: 1, to: 6 })
+    editor.commands.toggleBold()
+    editor.commands.toggleItalic()
+    editor.commands.toggleUnderline()
+    expect(editor.isActive('bold')).toBe(true)
+    expect(editor.isActive('italic')).toBe(true)
+    expect(editor.isActive('underline')).toBe(true)
+
+    editor.commands.toggleItalic()
+    expect(editor.isActive('bold')).toBe(true)
+    expect(editor.isActive('italic')).toBe(false)
+    expect(editor.isActive('underline')).toBe(true)
+  })
+})
 })

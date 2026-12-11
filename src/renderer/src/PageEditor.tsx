@@ -19,12 +19,14 @@ export default function PageEditor(): React.JSX.Element {
     }
   })
 
-  const { canUndo, canRedo, isBold } = useEditorState({
+  const { canUndo, canRedo, isBold, isItalic, isUnderline } = useEditorState({
     editor,
     selector: (ctx) => ({
       canUndo: ctx.editor?.can().undo() ?? false,
       canRedo: ctx.editor?.can().redo() ?? false,
-      isBold: ctx.editor?.isActive('bold') ?? false
+      isBold: ctx.editor?.isActive('bold') ?? false,
+      isItalic: ctx.editor?.isActive('italic') ?? false,
+      isUnderline: ctx.editor?.isActive('underline') ?? false
     })
   })
 
@@ -50,6 +52,22 @@ export default function PageEditor(): React.JSX.Element {
           onClick={() => editor.chain().focus().toggleBold().run()}
         >
           <strong>B</strong>
+        </ToolbarButton>
+        <ToolbarButton
+          label="Italic"
+          title="Italic (Ctrl+I)"
+          isActive={isItalic}
+          onClick={() => editor.chain().focus().toggleItalic().run()}
+        >
+          <em>I</em>
+        </ToolbarButton>
+        <ToolbarButton
+          label="Underline"
+          title="Underline (Ctrl+U)"
+          isActive={isUnderline}
+          onClick={() => editor.chain().focus().toggleUnderline().run()}
+        >
+          <u>U</u>
         </ToolbarButton>
         <ToolbarButton
           label="Insert code cell"

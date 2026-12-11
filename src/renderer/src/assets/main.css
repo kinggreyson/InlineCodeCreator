@@ -180,6 +180,12 @@ code {
 .page-editor b {
   font-weight: 700;
 }
+.page-editor em,
+.page-editor u,
+.page-editor s,
+.page-editor a {
+  font-weight: inherit;
+}
 
 .page-editor h1,
 .page-editor h2,
