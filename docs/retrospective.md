@@ -46,7 +46,7 @@ The roadmap is in `docs/roadmap.md`, and it labels each item as committed, stret
 
 - **The foundation supports** a run engine that works offline, a tested way to execute code, and a cell with a real code editor.
 - **First places for a joiner to help:** add sample Python snippets to the compatibility set, improve the cell, and add automated checks for the worker and the window.
-- **Not built:** The notes portion of the project is not yet ready but is the next stage to be executed. Alongside this the final planned slice is the ability to save work for later.
+- **Not built:**  The final planned slice is the ability to save work for later.
 
 ## Where the evidence lives
 

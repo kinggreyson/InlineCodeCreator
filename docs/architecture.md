@@ -55,4 +55,4 @@ IPC channels `save-note` and `load-note` exist in the main process and the prelo
 
 ## Not built yet
 
-Saving notes, the rich-text note editor around the cell, and formatting tools are not part of this architecture. They are described in `docs/roadmap.md`.
+Saving notes is not part of this architecture yet. They are described in `docs/roadmap.md`.

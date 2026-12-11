@@ -34,6 +34,7 @@ See the project board for live status.
 
 ## Committed (by December 14)
 
+- **Headings and lists.** H1–H3 buttons and bulleted and numbered lists in the toolbar.
 - The ability to type prose notes outside the code cell
 - Save and reopen a note with prose and code unaltered
 
@@ -41,7 +42,6 @@ See the project board for live status.
 
 These are good places to start helping, because they are small and self-contained.
 
-- **Headings and lists.** H1–H3 buttons and bulleted and numbered lists in the toolbar.
 - **Save-failure handling.** A visible unsaved warning and a retry when a save fails.
 - **Installer and release.** A packaged installer published on GitHub Releases.
 
