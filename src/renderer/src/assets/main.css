@@ -165,3 +165,27 @@ code {
   margin: 0;
   box-sizing: border-box;
 }
+
+.toolbar-button.active {
+  background: #cfe3ff;
+  border-color: #4a8cff;
+  color: #111;
+}
+.toolbar-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.page-editor strong,
+.page-editor b {
+  font-weight: 700;
+}
+
+.page-editor h1,
+.page-editor h2,
+.page-editor h3,
+.page-editor h4,
+.page-editor h5,
+.page-editor h6 {
+  font-weight: 700;
+}
