@@ -31,6 +31,7 @@ IPC channels `save-note` and `load-note` exist in the main process and the prelo
 5. The manager sends the code to the worker. The worker runs it with `pythonRunner.ts`, collecting printed output.
 6. The worker sends back `{ output, error }`.
 7. The cell shows the output beneath the editor. Errors use an error style.
+8. Type and format notes outside of the code cell.
 
 ## Failure cases
 
@@ -55,4 +56,4 @@ IPC channels `save-note` and `load-note` exist in the main process and the prelo
 
 ## Not built yet
 
-Saving notes, the rich-text note editor around the cell, and formatting tools are not part of this architecture. They are described in `docs/roadmap.md`.
+Saving notes is described in `docs/roadmap.md`.

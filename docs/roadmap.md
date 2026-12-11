@@ -31,11 +31,12 @@ See the project board for live status.
 - Time limit and safe restart for code that never finishes 
 - Run Python locally in the app with Pyodide, with output beneath the cell 
 - **Collapse and subject line.** Fold a code cell down to a one-line summary and expand it again.
+- **Headings and lists.** H1–H3 buttons and bulleted and numbered lists in the toolbar.
+- **Typing outside the Code Cells** ability to type and modify the text outside of the code cell
 
 ## Committed (by December 14)
 
 - The ability to type prose notes outside the code cell
-- Save and reopen a note with prose and code unaltered
 
 ## Stretch (December, if time allows)
 

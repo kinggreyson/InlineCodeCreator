@@ -14,7 +14,7 @@ This is an honest account of how the project's early claims compared with what a
 | The code cell is hard front-end work (design §7) | The cell turning out much easier or harder than expected | A CodeMirror editor supplied syntax colors, auto-indent, and bracket handling out of the box. Auto-grow and collapse were small additions.  | **Held.** 
 | A new user can insert and run a cell unaided in under 30 seconds (MVP plan, usability claim) | A tester getting stuck or taking much longer | During the demo others saw the code run and tested it briefly but I have not tested it with current intro students. | **Open** |
 | A standalone app is needed instead of a Google Docs add-on (design §6) | The add-on spike turning out workable | The spike showed that custom controls in a Docs add-on are limited to a sidebar or dialog, so the collapse control couldn't sit beside its code. Nobody has tested whether students will leave Google Docs for a separate app. | **Held on feasibility. The adoption question is open.** |
-| The need is real: code blends into prose in general-purpose docs, and notes get buried in code files (proposal, design §1) | Interview or sources contradicting it | One interview with an intro-course student plus outside sources. No student has used the build for real study. | **Open** |
+| The need is real: code blends into prose in general-purpose docs, and notes get buried in code files (proposal, design §1) | Interview or sources contradicting it | One interview with an intro-course student plus outside sources. One student tested outside of the application.
 
 ## 2. What the MVP validated, and what it didn't
 
@@ -23,10 +23,10 @@ This is an honest account of how the project's early claims compared with what a
 - The failure story for code that never finishes. Running Python in a worker lets the app stop it and keep going.
 - That the run logic can be tested automatically (`npm test`), so a contributor can tell whether a change broke it.
 - Coverage beyond the standard library, and platforms other than Windows.
-
-**It did not validate yet:**
 - That a new user can use it without help, within the 30-second target. 
 - That a user can make a code cell and take notes outside of it.
+
+**It did not validate yet:**
 - That a user can save their notes and code for later.
 
 ## 3. What I'd do differently
@@ -46,7 +46,7 @@ The roadmap is in `docs/roadmap.md`, and it labels each item as committed, stret
 
 - **The foundation supports** a run engine that works offline, a tested way to execute code, and a cell with a real code editor.
 - **First places for a joiner to help:** add sample Python snippets to the compatibility set, improve the cell, and add automated checks for the worker and the window.
-- **Not built:** The notes portion of the project is not yet ready but is the next stage to be executed. Alongside this the final planned slice is the ability to save work for later.
+- **Not built:**  More Notetaking features are where the project goes immeditely. Then the final planned slice is the ability to save work for later. 
 
 ## Where the evidence lives
 
