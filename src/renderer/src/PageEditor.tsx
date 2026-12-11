@@ -12,21 +12,27 @@ const CodeCellWithView = CodeCellNode.extend({
 
 export default function PageEditor(): React.JSX.Element {
   const editor = useEditor({
-    extensions: [StarterKit.configure({ codeBlock: false }), CodeCellWithView],
+    extensions: [
+      StarterKit.configure({ codeBlock: false, heading: { levels: [1, 2, 3] } }),
+      CodeCellWithView
+    ],
     content: '<p></p>',
     editorProps: {
       attributes: { class: 'page-editor', 'aria-label': 'Note page' }
     }
   })
 
-  const { canUndo, canRedo, isBold, isItalic, isUnderline } = useEditorState({
+  const { canUndo, canRedo, isBold, isItalic, isUnderline, isH1, isH2, isH3 } = useEditorState({
     editor,
     selector: (ctx) => ({
       canUndo: ctx.editor?.can().undo() ?? false,
       canRedo: ctx.editor?.can().redo() ?? false,
       isBold: ctx.editor?.isActive('bold') ?? false,
       isItalic: ctx.editor?.isActive('italic') ?? false,
-      isUnderline: ctx.editor?.isActive('underline') ?? false
+      isUnderline: ctx.editor?.isActive('underline') ?? false,
+      isH1: ctx.editor?.isActive('heading', { level: 1 }) ?? false,
+      isH2: ctx.editor?.isActive('heading', { level: 2 }) ?? false,
+      isH3: ctx.editor?.isActive('heading', { level: 3 }) ?? false
     })
   })
 
@@ -68,6 +74,27 @@ export default function PageEditor(): React.JSX.Element {
           onClick={() => editor.chain().focus().toggleUnderline().run()}
         >
           <u>U</u>
+        </ToolbarButton>
+        <ToolbarButton
+          label="Heading 1"
+          isActive={isH1}
+          onClick={() => editor.chain().focus().toggleHeading({ level: 1 }).run()}
+        >
+          H1
+        </ToolbarButton>
+        <ToolbarButton
+          label="Heading 2"
+          isActive={isH2}
+          onClick={() => editor.chain().focus().toggleHeading({ level: 2 }).run()}
+        >
+          H2
+        </ToolbarButton>
+        <ToolbarButton
+          label="Heading 3"
+          isActive={isH3}
+          onClick={() => editor.chain().focus().toggleHeading({ level: 3 }).run()}
+        >
+          H3
         </ToolbarButton>
         <ToolbarButton
           label="Insert code cell"
