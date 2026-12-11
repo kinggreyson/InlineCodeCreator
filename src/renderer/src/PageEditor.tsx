@@ -2,6 +2,7 @@ import { useEditor, useEditorState, EditorContent, ReactNodeViewRenderer } from 
 import StarterKit from '@tiptap/starter-kit'
 import { CodeCellNode } from './CodeCellNode'
 import CodeCellView from './CodeCellView'
+import ToolbarButton from './ToolbarButton'
 
 const CodeCellWithView = CodeCellNode.extend({
   addNodeView() {
@@ -18,11 +19,12 @@ export default function PageEditor(): React.JSX.Element {
     }
   })
 
-  const { canUndo, canRedo } = useEditorState({
+  const { canUndo, canRedo, isBold } = useEditorState({
     editor,
     selector: (ctx) => ({
       canUndo: ctx.editor?.can().undo() ?? false,
-      canRedo: ctx.editor?.can().redo() ?? false
+      canRedo: ctx.editor?.can().redo() ?? false,
+      isBold: ctx.editor?.isActive('bold') ?? false
     })
   })
 
@@ -30,24 +32,29 @@ export default function PageEditor(): React.JSX.Element {
 
   return (
     <div className="page-shell">
-      <div className="page-toolbar">
-        <button
-          type="button"
+      <div className="page-toolbar" role="toolbar" aria-label="Formatting">
+        <ToolbarButton
+          label="Undo"
           onClick={() => editor.chain().focus().undo().run()}
           disabled={!canUndo}
-        >
-          Undo
-        </button>
-        <button
-          type="button"
+        />
+        <ToolbarButton
+          label="Redo"
           onClick={() => editor.chain().focus().redo().run()}
           disabled={!canRedo}
+        />
+        <ToolbarButton
+          label="Bold"
+          title="Bold (Ctrl+B)"
+          isActive={isBold}
+          onClick={() => editor.chain().focus().toggleBold().run()}
         >
-          Redo
-        </button>
-        <button type="button" onClick={() => editor.chain().focus().insertCodeCell().run()}>
-          Insert code cell
-        </button>
+          <strong>B</strong>
+        </ToolbarButton>
+        <ToolbarButton
+          label="Insert code cell"
+          onClick={() => editor.chain().focus().insertCodeCell().run()}
+        />
       </div>
       <EditorContent editor={editor} />
     </div>
